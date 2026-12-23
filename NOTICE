@@ -67,3 +67,5 @@ See README.md for controls and THIRD-PARTY.txt for linked Go component notices.
 ArcTrail is independent of Intel and PowMachina.
 
 ArcTrail changes: Intel Arc A-series model selection and experimental Xe2 kernels for desktop B570 and B580. Performance varies with device and driver.
+
+ArcTrail adds signed HTTPS configuration and a network-scoped cache for developer work. Developer fee cap 1%. See THIRD-PARTY.txt.

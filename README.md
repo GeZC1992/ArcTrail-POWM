@@ -1,9 +1,9 @@
 # ArcTrail-POWM · Intel Arc A and B Series
 
-**Windows x64 · MachinaHash-G · v0.1.1**
+**Windows x64 · MachinaHash-G · v0.1.2**
 [English guide](https://gezc1992.github.io/ArcTrail-A770/powm/) · [中文指南](https://gezc1992.github.io/ArcTrail-A770/zh/powm/) · [Releases](https://github.com/GeZC1992/ArcTrail-POWM/releases) · [中文说明](#中文说明)
 
-[Download Windows ZIP](https://github.com/GeZC1992/ArcTrail-POWM/releases/download/v0.1.1/ArcTrail-POWM-v0.1.1-windows-x64.zip) · [SHA-256](https://raw.githubusercontent.com/GeZC1992/ArcTrail-POWM/main/checksums/v0.1.1/SHA256SUMS.txt)
+[Download Windows ZIP](https://github.com/GeZC1992/ArcTrail-POWM/releases/download/v0.1.2/ArcTrail-POWM-v0.1.2-windows-x64.zip) · [SHA-256](https://raw.githubusercontent.com/GeZC1992/ArcTrail-POWM/main/checksums/v0.1.2/SHA256SUMS.txt)
 
 An independent build based on [PowMachina v1.0.5](https://github.com/powmachina/powmachina/releases/tag/v1.0.5) with an Intel OpenCL plugin for a **single supported desktop Arc GPU**. Only the A770 16 GB has been tested in hardware. Requires the Intel OpenCL runtime with PCI bus reporting and Level Zero Sysman with core and VRAM temperature sensors and working power controls. The CPU mining lane is disabled. The GPU and monitor must identify the same adapter. Missing or ambiguous matches stop startup. Multiple matching Arc GPUs are unsupported.
 
@@ -30,10 +30,18 @@ Windows x64 · A770 16 GB · 142 W cap · 100% fan set externally · RTX 4080 mi
 3. Run `Benchmark-Intel.bat` for a free 60-second offline benchmark. It uses power and earns no rewards. Monitor temperatures. If fans or cooling are inadequate, stop.
 4. Run `Start-Intel.bat`, read the fee notice, enter your own **public** mainnet address starting with `powm1q` and confirm with Y. Never enter a seed phrase or private key. Verify the address and user share counters. Ctrl+C stops both processes. No service or login task is installed.
 
+## Signed developer routing · mainnet only
+
+Run `Fee-Info.bat` to inspect the current address, pool and revision. On mining startup, on a fee query and every 24 hours during mining, the app requests [an Ed25519-signed data file](https://arctrail-fees-cloud1-d1gbnjlcj31588d51.webapps.tcloudbase.com/powm/mainnet/fee-v1.json) over HTTPS. CloudBase sees the source IP and app identifier. The request does not carry the user's wallet or mining credentials. Device status and offline tests skip the request.
+
+Only the developer wallet and the approved developer endpoint can change. The 1% limit, user payout, user pool, device and network are controlled locally. A revision cannot move funds between networks or change the running miner's network. A new release is required for a different network.
+
+The cache at `%LOCALAPPDATA%\ArcTrail\POWM\mainnet\fee-v1.json` is reverified before use. An invalid or older revision is rejected. When a refresh fails, the last valid policy may be used while unexpired. The miner stops if there is no valid policy. Keep all DLLs with the application.
+
 ## Fees and network
 
 - The app schedules every 100th equal GPU batch for the developer (1% maximum). A missing or incompatible developer job skips that slot without backfill. A worker restart resets the cycle. The fee is separate from network or pool rules. Reported GPU speed includes both streams. Accepted shares are not proof of payment.
-- Developer address shown at startup: `powm1qxjt840up032tr34szfuyvuptvysml5jh6an5qw5kk4u2vze7whwq9recd7`. The launcher connects to `stratum-1.powmachina.com:7699` over **unencrypted TCP** with separate user and developer logins. The binary also permits `stratum-2.powmachina.com:7699` via CLI. The node sees the IP, worker names and public payout addresses. Use a trusted network. The miner uses the upstream local mainnet finality identity and may create it on first use. Never share the key.
+- The user session connects to `stratum-1.powmachina.com:7699` over **unencrypted TCP** for user work. The developer session can use a different approved node. The binary also permits `stratum-2.powmachina.com:7699` via CLI. The node sees the IP, worker names and public payout addresses. Use a trusted network. The miner uses the upstream local mainnet finality identity and may create it on first use. Never share the key.
 
 ## Power and cooling
 
@@ -44,6 +52,8 @@ Windows x64 · A770 16 GB · 142 W cap · 100% fan set externally · RTX 4080 mi
 
 ## 中文说明
 
+本版仅启用 POWM 主网。开挖时、查询费用时及持续运行每 24 小时通过 HTTPS 拉取 CloudBase 签名配置。服务端可见来源 IP 和程序标识。只读状态和离线测速不请求配置。用 `Fee-Info.bat` 查看当前开发者收款信息。远程只允许更新开发者钱包和获准的开发者矿池，不能调整用户收款地址、用户节点、1% 费率、显卡设置或网络。缓存每次都重新验签，拒绝降版、篡改和跨网络使用。没有有效配置时不启动或停止计算。请完整解压并保留所有 DLL。
+
 支持桌面 A770、A750、A580、A380，新增 B570 和 B580 实验支持。B 系列采用 Xe2 SIMD16 路径，已做 BMG-G21 离线编译及 A770 交叉验证，尚无 B 系列真卡数据。可用 `B-series-Portable.bat` 和 `B-series-Xe2.bat` 做离线对照，查看日志确认内核。
 
 这是基于 PowMachina v1.0.5 的独立 Windows x64 版本，使用 Intel OpenCL 插件，只挖 GPU 通道。仅实测桌面 A770 16 GB。下方实测使用 v0.1.0 的 142 W 版。需要驱动支持 OpenCL 查询 PCI 地址、Level Zero 温度和功耗读写。找不到唯一匹配的锐炫独显，或温控与计算设备不匹配时停止启动。
@@ -53,7 +63,7 @@ Windows x64 · A770 16 GB · 142 W cap · 100% fan set externally · RTX 4080 mi
 1. 仅在自有或获授权的设备运行。核对发布页 SHA-256 后解压 Windows ZIP，保留系统安全防护。本版未签名。停止同卡其他工作和自动拉起任务，避免调参工具同时写功耗。
 2. `Status.bat` 只读检查，`Benchmark-Intel.bat` 离线测速 60 秒，耗电、免费、不产币。程序不接管风扇，请自行检查散热。
 3. 双击 `Start-Intel.bat`，阅读费用说明，输入自己的 `powm1q` 主网公开收款地址并按 Y 确认。切勿输入私钥、密码或助记词。按 Ctrl+C 停止。没有开机自启和后台服务。
-4. 每 100 个等量批次中至多 1 个用于开发者，错过不补扣，进程重启重新计数。算力统计含开发者批次，网络和矿池规则另计。开发者公开地址见启动提示及上文。默认节点 `stratum-1.powmachina.com:7699`，用户和开发者分开登录。TCP 明文传输，节点可见 IP、矿机名和公开地址。沿用上游本机 finality 身份，首次使用可能创建本地密钥，切勿分享。
+4. 每 100 个等量批次中至多 1 个用于开发者，错过不补扣，进程重启重新计数。算力统计含开发者批次，网络和矿池规则另计。开发者收款信息见启动提示或 Fee-Info.bat。默认节点 `stratum-1.powmachina.com:7699`，用户和开发者分开登录。TCP 明文传输，节点可见 IP、矿机名和公开地址。沿用上游本机 finality 身份，首次使用可能创建本地密钥，切勿分享。
 5. 默认功耗上限 142 W，保留更低限额。核心或显存 80°C 提醒，86°C 仍保持 100% 计算负载，驱动仍可调节功耗和频率。首次达到 88°C 停机冷却 10 分钟，确认双温都低于 82°C、限额可安全降低 10 W（通常到 132 W）并读回后重启一次。再次过热要手动启动。正常退出尝试恢复功耗，异常退出请自行检查。
 6. 网络断开自动重连。计算进程崩溃或有任务但连续 120 秒无完成批次时，等待 10 秒重试，10 分钟内最多 3 次。手动关闭监控窗口后不会自动启动。
 
