@@ -1,76 +1,87 @@
-# ArcTrail-POWM · Intel Arc A and B Series
+# ArcTrail-POWM v0.1.4 · Windows x64
 
-**Windows x64 · MachinaHash-G · v0.1.3**
-[English guide](https://gezc1992.github.io/ArcTrail-A770/powm/) · [中文指南](https://gezc1992.github.io/ArcTrail-A770/zh/powm/) · [Releases](https://github.com/GeZC1992/ArcTrail-POWM/releases) · [中文说明](#中文说明)
+**PowMachina · Mainnet / 主网** · Intel Arc / NVIDIA GeForce
 
-[Download Windows ZIP](https://github.com/GeZC1992/ArcTrail-POWM/releases/download/v0.1.3/ArcTrail-POWM-v0.1.3-windows-x64.zip) · [SHA-256](https://raw.githubusercontent.com/GeZC1992/ArcTrail-POWM/main/checksums/v0.1.3/SHA256SUMS.txt)
+[下载 Windows ZIP / Download](https://github.com/GeZC1992/ArcTrail-POWM/releases/download/v0.1.4/ArcTrail-POWM-v0.1.4-windows-x64.zip) · [实机教程](https://gezc1992.github.io/ArcTrail-A770/zh/powm/?rev=arc8#setup) · [Walkthrough](https://gezc1992.github.io/ArcTrail-A770/powm/?rev=arc8#setup) · [SHA-256](https://raw.githubusercontent.com/GeZC1992/ArcTrail-POWM/main/checksums/v0.1.4/SHA256SUMS.txt)
 
-An independent build based on [PowMachina v1.0.5](https://github.com/powmachina/powmachina/releases/tag/v1.0.5) with an Intel OpenCL plugin for a **single supported desktop Arc GPU**. Only the A770 16 GB has been tested in hardware. Requires the Intel OpenCL runtime with PCI bus reporting and Level Zero Sysman with core and VRAM temperature sensors and working power controls. The CPU mining lane is disabled. The GPU and monitor must identify the same adapter. Missing or ambiguous matches stop startup. Multiple matching Arc GPUs are unsupported.
+完整解压后双击最外层的 **ArcTrail-POWM.exe**。点击右上角切换语言。离线测速无需钱包，联网计算收取 1% 开发者费。程序未签名，请先核对下载包的 SHA-256。
 
-The following A770 results are from the 142 W v0.1.0 build.
+Extract the entire ZIP into a fresh folder. Open **ArcTrail-POWM.exe** at the top level. Use the language button at the top right. Offline benchmarks require no wallet. Online work includes a 1% developer fee. Check the ZIP checksum before running this unsigned build.
 
-### Intel Arc GPU support
 
-| Desktop GPU | Status |
-|---|---|
-| A770 16 GB | Pool-tested on a previous build. Results below are from that card. |
-| A770 8 GB, A750, A580, A380 | Intel Arc OpenCL path. Hardware results pending. |
-| B570, B580 | Experimental Xe2 SIMD16 path. Offline compilation for BMG-G21 and cross-checks on A770. No B-series hardware benchmarks yet. |
 
-On a PC with one supported B-series GPU, use `B-series-Portable.bat` and `B-series-Xe2.bat` to compare offline. Check logs to confirm the selected path. If the driver or sensors fail, stop and check your setup. These tests do not earn coins or charge developer fees.
+默认矿池为 stratum-1.powmachina.com:7699 · 明文 TCP / unencrypted TCP。矿池可见 IP、公开收款标识和矿机名。开发者会话可能使用另一节点。开发者配置由 CloudBase 提供，本地验证签名和有效期，联网计算每 100 批至多分配一批给 ArcTrail。请勿分享首次运行可能生成的本机 finality 密钥。
 
-## Test scope
+Intel Arc A770 16 GB 和 GeForce RTX 4080 已分别完成离线实机验证。其他 Arc A 系列可先测速，B570 和 B580 的 Xe2 支持为实验性，尚未真卡验证。不要沿用其他型号的功耗和散热设置。
 
-Windows x64 · A770 16 GB · 142 W cap · 100% fan set externally · RTX 4080 mining Pearl in the same PC. On December 23, 2026, 30 consecutive 30-second reports averaged **314.94 kH/s** including developer work. The first interval included startup (294.91 kH/s). The other 29 averaged 315.63 kH/s with a minimum of 314.57 kH/s. Peak core / VRAM 65°C / 84°C. User accepted / rejected 31 / 0. The plugin passed all 500 upstream GPU vectors. This 15-minute test does not establish 24/7 stability or payouts.
+## 选择显卡
 
-## Quick start
+在小窗勾选显卡。只用 NVIDIA 时请取消勾选 Intel。RTX 4080 使用官方 PowMachina v1.0.5 的 powm-cuda.dll。硬件位置或温度无法确认时不会切换到其他显卡。
 
-1. Only run on computers you own or administer with permission. Verify the Windows ZIP against the release SHA-256 before extracting to a new directory. Keep system protections enabled. The build is unsigned. The automatic GitHub source archives contain documentation and notices.
-2. Stop competing jobs on this card, including automatic restarts. Run `Status.bat` for a read-only sensor check. Keep the DLL next to the EXE. Avoid simultaneous tuning tools.
-3. Run `Benchmark-Intel.bat` for a free 60-second offline benchmark. It uses power and earns no rewards. Monitor temperatures. If fans or cooling are inadequate, stop.
-4. Run `Start-Intel.bat`, read the fee notice, enter your own **public** mainnet address starting with `powm1q` and confirm with Y. Never enter a seed phrase or private key. Verify the address and user share counters. Ctrl+C stops both processes. No service or login task is installed.
+NVIDIA 需要可用的驱动和 NVML，核心 80°C 停机。请保留默认显存频率，测试时不要同时运行 PRL 的显存锁频脚本。小窗不修改 NVIDIA 的功耗、频率或风扇。4080 真机验证还使用了本机外部热点保护，安装包不包含外部保护脚本。其他 NVIDIA 型号未实测。
 
-## Signed developer routing · mainnet only
+## 使用方法
 
-Run `Fee-Info.bat` to inspect the current address, pool and revision. On mining startup, on a fee query and every 24 hours during mining, the app requests [an Ed25519-signed data file](https://arctrail-fees-cloud1-d1gbnjlcj31588d51.webapps.tcloudbase.com/powm/mainnet/fee-v1.json) over HTTPS. CloudBase sees the source IP and app identifier. The request does not carry the user's wallet or mining credentials. Device status and offline tests skip the request.
+1. 将 ZIP 完整解压到新目录，保留 runtime 文件夹，双击 ArcTrail-POWM.exe。
+2. 勾选显卡，调整需要的功耗上限。先停止同卡其他计算任务。
+   实挖时每张卡右侧显示算力、核心温度及可用的显存温度。预热时等待第一次算力上报。传感器异常时优先显示保护状态。
 
-Only the developer wallet and the approved developer endpoint can change. The 1% limit, user payout, user pool, device and network are controlled locally. A revision cannot move funds between networks or change the running miner's network. A new release is required for a different network.
+3. 离线测速无需钱包，不联网、不收取费用、不产币。多张卡依次测速。
+4. 点击「开始挖矿」，输入 powm1q 开头的主网公开收款地址，按回车即可启动。多卡共用一次输入。黑色窗口显示运行状态，不需要再输入确认词。点击「停止任务」结束。
 
-The cache at `%LOCALAPPDATA%\ArcTrail\POWM\mainnet\fee-v1.json` is reverified before use. An invalid or older revision is rejected. When a refresh fails, the last valid policy may be used while unexpired. The miner stops if there is no valid policy. Keep all DLLs with the application.
+## 离线测速
 
-## Fees and network
+点确认后，每张卡目标约 50 秒，包含预热和自检。多张卡按顺序测。小窗上方显示有效计算期间的平均算力，显卡旁显示最近一个采样区间的实时算力。黑色窗口约每两秒汇总一次，可用时会显示温度、风扇转速和功耗。预热时不显示虚构算力。离线模式不连接矿池，没有有效或拒绝份额，也不产生收益。
 
-- The app schedules every 100th equal GPU batch for the developer (1% maximum). A missing or incompatible developer job skips that slot without backfill. A worker restart resets the cycle. The fee is separate from network or pool rules. Reported GPU speed includes both streams. Accepted shares are not proof of payment.
-- The user session connects to `stratum-1.powmachina.com:7699` over **unencrypted TCP** for user work. The developer session can use a different approved node. The binary also permits `stratum-2.powmachina.com:7699` via CLI. The node sees the IP, worker names and public payout addresses. Use a trusted network. The miner uses the upstream local mainnet finality identity and may create it on first use. Never share the key.
+完成后保留最后的平均算力。显卡忙碌、驱动首次编译或准备过久时会在约 56 秒请求安全停止，退出时间取决于驱动响应。有效数据不足会显示未完成。
 
-## Power and cooling
+## 费用与隐私
 
-- Intel pool work and benchmarking cap enabled power limits at 142 W, respecting lower settings. No fan, voltage or clock changes. The monitor attempts to restore the original limits on normal exit. Check them after a crash, forced close or power loss.
-- Either core or VRAM reaching 80°C triggers a warning. The miner keeps the 100% duty setting through 86°C. Your driver can still moderate power or clocks. Check cooling before relying on sustained operation.
-- At 88°C, pool work stops for 10 minutes. One retry requires cooling below 82°C on both sensors and a verified 10 W reduction, typically to 132 W. A second trip ends the session. An offline benchmark stops without thermal restart.
-- The window hosts a supervisor and one compute worker. Network reconnects are independent. After a detected crash or 120 seconds without a completed batch during active work, the supervisor waits 10 seconds before retrying, up to three retries in ten minutes. Closing the supervisor ends the session.
+联网计算的开发者费为 1%，使用独立的开发者任务。用户批次与开发者批次分开统计，预估不会再次扣除 1%。矿池和网络费用另计。启动时和持续运行时每 24 小时获取签名配置，签名及网络检查保留。
 
-## 中文说明
+只在自己的设备或获授权的设备上使用。矿池会收到公开收款信息。主程序对日志中的地址与公开 Key Hash 做遮盖。公开收款标识仍用于协议和签名配置。不要输入私钥、密码或助记词。
 
-本版仅启用 POWM 主网。开挖时、查询费用时及持续运行每 24 小时通过 HTTPS 拉取 CloudBase 签名配置。服务端可见来源 IP 和程序标识。只读状态和离线测速不请求配置。用 `Fee-Info.bat` 查看当前开发者收款信息。远程只允许更新开发者钱包和获准的开发者矿池，不能调整用户收款地址、用户节点、1% 费率、显卡设置或网络。缓存每次都重新验签，拒绝降版、篡改和跨网络使用。没有有效配置时不启动或停止计算。请完整解压并保留所有 DLL。
+## 本次预估
 
-支持桌面 A770、A750、A580、A380，新增 B570 和 B580 实验支持。B 系列采用 Xe2 SIMD16 路径，已做 BMG-G21 离线编译及 A770 交叉验证，尚无 B 系列真卡数据。可用 `B-series-Portable.bat` 和 `B-series-Xe2.bat` 做离线对照，查看日志确认内核。
+按用户完成的计算量和官方 GPU 计算器的在线参考值累计。不使用写死的历史值。预估为工作量的统计期望，不代表已记账或已支付。参考数据不可用时显示「暂无数据」。完成统计后冻结结果，停止时可能补入最后一组有效工作量。
 
-这是基于 PowMachina v1.0.5 的独立 Windows x64 版本，使用 Intel OpenCL 插件，只挖 GPU 通道。仅实测桌面 A770 16 GB。下方实测使用 v0.1.0 的 142 W 版。需要驱动支持 OpenCL 查询 PCI 地址、Level Zero 温度和功耗读写。找不到唯一匹配的锐炫独显，或温控与计算设备不匹配时停止启动。
+温度读取异常时，监控先暂停该卡的计算。每隔 1 秒重试一次，最多重试 2 次。核心和显存都恢复有效、温度和功耗检查通过后自动继续。连续 3 次读取失败则停止该卡，需手动启动。任一有效读数达到 88°C，立即按原有过热规则处理。黑色窗口会标出异常传感器和驱动返回码。
 
-2026 年 12 月 23 日实池测试，功耗上限 142 W，外部控制风扇 100%，同机 RTX 4080 同时挖 Pearl。15 分钟共 30 段，含开发者批次平均 **314.94 kH/s**。首段含启动，平均 294.91 kH/s，之后 29 段平均 315.63 kH/s，最低 314.57 kH/s。核心最高 65°C，显存最高 84°C。用户份额接受 31，拒绝 0。插件通过官方 500 组 GPU 测试。未验证全天稳定性或实际到账。
+Intel 功耗滑块为 95–168 W，上限不超过驱动当前限制。双击功耗标签可恢复默认值。运行期间锁定，结束时尝试恢复原设置。Intel 核心或显存 80°C 预警。88°C 停机，满足冷却条件后最多降 10 W 重试一次。NVIDIA 由驱动管理。新版估算已做单张 A770 16 GB 短测。未做长期或多卡实机验证。
 
-1. 仅在自有或获授权的设备运行。核对发布页 SHA-256 后解压 Windows ZIP，保留系统安全防护。本版未签名。停止同卡其他工作和自动拉起任务，避免调参工具同时写功耗。
-2. `Status.bat` 只读检查，`Benchmark-Intel.bat` 离线测速 60 秒，耗电、免费、不产币。程序不接管风扇，请自行检查散热。
-3. 双击 `Start-Intel.bat`，阅读费用说明，输入自己的 `powm1q` 主网公开收款地址并按 Y 确认。切勿输入私钥、密码或助记词。按 Ctrl+C 停止。没有开机自启和后台服务。
-4. 每 100 个等量批次中至多 1 个用于开发者，错过不补扣，进程重启重新计数。算力统计含开发者批次，网络和矿池规则另计。开发者收款信息见启动提示或 Fee-Info.bat。默认节点 `stratum-1.powmachina.com:7699`，用户和开发者分开登录。TCP 明文传输，节点可见 IP、矿机名和公开地址。沿用上游本机 finality 身份，首次使用可能创建本地密钥，切勿分享。
-5. 默认功耗上限 142 W，保留更低限额。核心或显存 80°C 提醒，86°C 仍保持 100% 计算负载，驱动仍可调节功耗和频率。首次达到 88°C 停机冷却 10 分钟，确认双温都低于 82°C、限额可安全降低 10 W（通常到 132 W）并读回后重启一次。再次过热要手动启动。正常退出尝试恢复功耗，异常退出请自行检查。
-6. 网络断开自动重连。计算进程崩溃或有任务但连续 120 秒无完成批次时，等待 10 秒重试，10 分钟内最多 3 次。手动关闭监控窗口后不会自动启动。
+## English
 
-## Distribution
+Default pool · stratum-1.powmachina.com:7699 · 明文 TCP / unencrypted TCP. The pool sees your IP, public payout identifier and worker name. Developer work can use a separate endpoint. At startup and every 24 hours during online work, the miner requests signed developer settings from CloudBase and checks their signature and expiry. At most one in every 100 completed batches goes to ArcTrail. Keep the finality credentials created on first use private.
 
-Independent of Intel and PowMachina. See LICENSE, NOTICE and THIRD-PARTY.txt. The optimized plugin source is private. Never upload wallet files, private keys or unredacted logs when reporting issues.
+The Intel Arc A770 16 GB and RTX 4080 were benchmarked separately. Other Arc A-series cards should be checked with the offline benchmark first. B570 and B580 support is experimental and has no hardware validation here.
 
-Extract into a new folder. Update the Intel graphics driver if OpenCL IL loading fails. This build does not load .cl files.
+For online work use a public PowMachina mainnet address starting with powm1q.
 
-请解压到新目录。此版本使用预编译的 SPIR-V 内核，遇到 OpenCL IL 加载错误时请更新 Intel 显卡驱动。
+Extract all files, keep runtime beside ArcTrail-POWM.exe and open the outer EXE. Select cards and stop other jobs on them. Benchmark is free and offline. To mine, enter only your public payout information and press Enter. No extra console input is needed. Use Stop to end the session. RQT is testnet only.
+
+Live work allocates 1% to the developer. Network and pool charges are separate. The displayed estimate counts user work only, so there is no second deduction. Estimates are not payout statements. The main launcher masks payout identifiers in logs. Signed routing still uses public addresses. Never enter secrets.
+
+If Intel temperature telemetry fails, the affected GPU pauses. The monitor retries twice at one-second intervals. Both readings and the power check must pass before work can resume. Three consecutive failures require a manual restart. A valid 88°C reading on either sensor still triggers thermal protection immediately. If a worker cannot acknowledge the pause, it is stopped and can be relaunched only after recovery.
+
+While mining, each GPU row shows its hashrate and reported temperatures. Missing sensor values are omitted. Pause and stop messages take priority.
+
+The GUI targets 50 seconds per GPU, including preparation. The device row shows the recent rate. The top shows the average based on completed work after warm-up. The console prints both. Multi-GPU tests run in sequence. Delayed runs request a safe stop around 56 seconds. Driver cleanup can take longer.
+
+## Device support
+
+RTX 4080 tested offline using PowMachina v1.0.5 CUDA. Use current drivers and NVML. The NVIDIA core cutoff is 80°C. Stop other workloads and memory locks first. The external hotspot guard used in the lab is not bundled. Other NVIDIA models remain unverified.
+
+## CLI · 命令行
+
+命令行选项供高级用户使用，图形界面无需这些步骤。
+
+```powershell
+.\ArcTrail-POWM.exe --benchmark=40s
+.\ArcTrail-POWM.exe --thermal-status
+.\ArcTrail-POWM.exe --fee-info
+.\ArcTrail-POWM.exe --interactive --pool=stratum+tcp://stratum-1.powmachina.com:7699 --worker=Arc
+```
+
+## Credits / 许可
+
+See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD-PARTY.txt](THIRD-PARTY.txt) in the repository. Additional runtime licenses are bundled in the download. ArcTrail is independent of Intel, NVIDIA and the upstream projects.
