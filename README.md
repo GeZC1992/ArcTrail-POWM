@@ -1,11 +1,23 @@
-# ArcTrail POWM · Intel Arc A770
+# ArcTrail-POWM · Intel Arc A and B Series
 
-**Windows x64 · MachinaHash-G · v0.1.0**  
+**Windows x64 · MachinaHash-G · v0.1.1**
 [English guide](https://gezc1992.github.io/ArcTrail-A770/powm/) · [中文指南](https://gezc1992.github.io/ArcTrail-A770/zh/powm/) · [Releases](https://github.com/GeZC1992/ArcTrail-POWM/releases) · [中文说明](#中文说明)
 
-An independent build based on [PowMachina v1.0.5](https://github.com/powmachina/powmachina/releases/tag/v1.0.5) with an Intel OpenCL plugin for a **single desktop Arc A770**. Only the 16 GB model has been tested. Requires the Intel OpenCL runtime with PCI bus reporting and Level Zero Sysman with core and VRAM temperature sensors and working power controls. The CPU mining lane is disabled. The GPU and monitor must identify the same adapter. Missing or ambiguous matches stop startup. A second A770 is unsupported.
+[Download Windows ZIP](https://github.com/GeZC1992/ArcTrail-POWM/releases/download/v0.1.1/ArcTrail-POWM-v0.1.1-windows-x64.zip) · [SHA-256](https://raw.githubusercontent.com/GeZC1992/ArcTrail-POWM/main/checksums/v0.1.1/SHA256SUMS.txt)
 
-The startup label `[142W trial]` identifies the exact build used for this release test.
+An independent build based on [PowMachina v1.0.5](https://github.com/powmachina/powmachina/releases/tag/v1.0.5) with an Intel OpenCL plugin for a **single supported desktop Arc GPU**. Only the A770 16 GB has been tested in hardware. Requires the Intel OpenCL runtime with PCI bus reporting and Level Zero Sysman with core and VRAM temperature sensors and working power controls. The CPU mining lane is disabled. The GPU and monitor must identify the same adapter. Missing or ambiguous matches stop startup. Multiple matching Arc GPUs are unsupported.
+
+The following A770 results are from the 142 W v0.1.0 build.
+
+### Intel Arc GPU support
+
+| Desktop GPU | Status |
+|---|---|
+| A770 16 GB | Pool-tested on a previous build. Results below are from that card. |
+| A770 8 GB, A750, A580, A380 | Intel Arc OpenCL path. Hardware results pending. |
+| B570, B580 | Experimental Xe2 SIMD16 path. Offline compilation for BMG-G21 and cross-checks on A770. No B-series hardware benchmarks yet. |
+
+On a PC with one supported B-series GPU, use `B-series-Portable.bat` and `B-series-Xe2.bat` to compare offline. Check logs to confirm the selected path. If the driver or sensors fail, stop and check your setup. These tests do not earn coins or charge developer fees.
 
 ## Test scope
 
@@ -32,7 +44,9 @@ Windows x64 · A770 16 GB · 142 W cap · 100% fan set externally · RTX 4080 mi
 
 ## 中文说明
 
-这是基于 PowMachina v1.0.5 的独立 Windows x64 版本，使用 Intel OpenCL 插件，只挖 GPU 通道。仅实测桌面 A770 16 GB。启动时的 `[142W trial]` 是本次实池测试原包的标记。需要驱动支持 OpenCL 查询 PCI 地址、Level Zero 温度和功耗读写。找不到唯一匹配的 A770，或温控与计算设备不匹配时停止启动。
+支持桌面 A770、A750、A580、A380，新增 B570 和 B580 实验支持。B 系列采用 Xe2 SIMD16 路径，已做 BMG-G21 离线编译及 A770 交叉验证，尚无 B 系列真卡数据。可用 `B-series-Portable.bat` 和 `B-series-Xe2.bat` 做离线对照，查看日志确认内核。
+
+这是基于 PowMachina v1.0.5 的独立 Windows x64 版本，使用 Intel OpenCL 插件，只挖 GPU 通道。仅实测桌面 A770 16 GB。下方实测使用 v0.1.0 的 142 W 版。需要驱动支持 OpenCL 查询 PCI 地址、Level Zero 温度和功耗读写。找不到唯一匹配的锐炫独显，或温控与计算设备不匹配时停止启动。
 
 2026 年 12 月 23 日实池测试，功耗上限 142 W，外部控制风扇 100%，同机 RTX 4080 同时挖 Pearl。15 分钟共 30 段，含开发者批次平均 **314.94 kH/s**。首段含启动，平均 294.91 kH/s，之后 29 段平均 315.63 kH/s，最低 314.57 kH/s。核心最高 65°C，显存最高 84°C。用户份额接受 31，拒绝 0。插件通过官方 500 组 GPU 测试。未验证全天稳定性或实际到账。
 
