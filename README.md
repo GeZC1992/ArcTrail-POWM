@@ -1,9 +1,9 @@
 # ArcTrail-POWM · Intel Arc A and B Series
 
-**Windows x64 · MachinaHash-G · v0.1.2**
+**Windows x64 · MachinaHash-G · v0.1.3**
 [English guide](https://gezc1992.github.io/ArcTrail-A770/powm/) · [中文指南](https://gezc1992.github.io/ArcTrail-A770/zh/powm/) · [Releases](https://github.com/GeZC1992/ArcTrail-POWM/releases) · [中文说明](#中文说明)
 
-[Download Windows ZIP](https://github.com/GeZC1992/ArcTrail-POWM/releases/download/v0.1.2/ArcTrail-POWM-v0.1.2-windows-x64.zip) · [SHA-256](https://raw.githubusercontent.com/GeZC1992/ArcTrail-POWM/main/checksums/v0.1.2/SHA256SUMS.txt)
+[Download Windows ZIP](https://github.com/GeZC1992/ArcTrail-POWM/releases/download/v0.1.3/ArcTrail-POWM-v0.1.3-windows-x64.zip) · [SHA-256](https://raw.githubusercontent.com/GeZC1992/ArcTrail-POWM/main/checksums/v0.1.3/SHA256SUMS.txt)
 
 An independent build based on [PowMachina v1.0.5](https://github.com/powmachina/powmachina/releases/tag/v1.0.5) with an Intel OpenCL plugin for a **single supported desktop Arc GPU**. Only the A770 16 GB has been tested in hardware. Requires the Intel OpenCL runtime with PCI bus reporting and Level Zero Sysman with core and VRAM temperature sensors and working power controls. The CPU mining lane is disabled. The GPU and monitor must identify the same adapter. Missing or ambiguous matches stop startup. Multiple matching Arc GPUs are unsupported.
 
@@ -70,3 +70,7 @@ The cache at `%LOCALAPPDATA%\ArcTrail\POWM\mainnet\fee-v1.json` is reverified be
 ## Distribution
 
 Independent of Intel and PowMachina. See LICENSE, NOTICE and THIRD-PARTY.txt. The optimized plugin source is private. Never upload wallet files, private keys or unredacted logs when reporting issues.
+
+Extract into a new folder. Update the Intel graphics driver if OpenCL IL loading fails. This build does not load .cl files.
+
+请解压到新目录。此版本使用预编译的 SPIR-V 内核，遇到 OpenCL IL 加载错误时请更新 Intel 显卡驱动。
