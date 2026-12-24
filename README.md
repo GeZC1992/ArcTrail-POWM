@@ -1,16 +1,18 @@
-# ArcTrail-POWM v0.1.4 · Windows x64
+# MineLite-POWM v0.1.4 · Windows x64
 
 **PowMachina · Mainnet / 主网** · Intel Arc / NVIDIA GeForce
 
-[下载 Windows ZIP / Download](https://github.com/GeZC1992/ArcTrail-POWM/releases/download/v0.1.4/ArcTrail-POWM-v0.1.4-windows-x64.zip) · [实机教程](https://gezc1992.github.io/ArcTrail-A770/zh/powm/?rev=arc8#setup) · [Walkthrough](https://gezc1992.github.io/ArcTrail-A770/powm/?rev=arc8#setup) · [SHA-256](https://raw.githubusercontent.com/GeZC1992/ArcTrail-POWM/main/checksums/v0.1.4/SHA256SUMS.txt)
+Mining Made Simple · 简单挖矿
 
-完整解压后双击最外层的 **ArcTrail-POWM.exe**。点击右上角切换语言。离线测速无需钱包，联网计算收取 1% 开发者费。程序未签名，请先核对下载包的 SHA-256。
+[Windows ZIP](https://github.com/GeZC1992/MineLite-POWM/releases/download/minelite-v0.1.4/MineLite-POWM-v0.1.4-windows-x64.zip) · [中文教程](https://gezc1992.github.io/ArcTrail-A770/zh/powm/#setup) · [English guide](https://gezc1992.github.io/ArcTrail-A770/powm/#setup) · [SHA-256](https://github.com/GeZC1992/MineLite-POWM/blob/main/checksums/minelite-v0.1.4/SHA256SUMS.txt)
 
-Extract the entire ZIP into a fresh folder. Open **ArcTrail-POWM.exe** at the top level. Use the language button at the top right. Offline benchmarks require no wallet. Online work includes a 1% developer fee. Check the ZIP checksum before running this unsigned build.
+完整解压后双击最外层的 **MineLite-POWM.exe**。点击右上角切换语言。离线测速无需钱包，联网计算收取 1% 开发者费。程序未签名，请先核对下载包的 SHA-256。
+
+Extract the entire ZIP into a fresh folder. Open **MineLite-POWM.exe** at the top level. Use the language button at the top right. Offline benchmarks require no wallet. Online work includes a 1% developer fee. Check the ZIP checksum before running this unsigned build.
 
 
 
-默认矿池为 stratum-1.powmachina.com:7699 · 明文 TCP / unencrypted TCP。矿池可见 IP、公开收款标识和矿机名。开发者会话可能使用另一节点。开发者配置由 CloudBase 提供，本地验证签名和有效期，联网计算每 100 批至多分配一批给 ArcTrail。请勿分享首次运行可能生成的本机 finality 密钥。
+默认矿池为 stratum-1.powmachina.com:7699 · 明文 TCP / unencrypted TCP。矿池可见 IP、公开收款标识和矿机名。开发者会话可能使用另一节点。开发者配置由 CloudBase 提供，本地验证签名和有效期，联网计算每 100 批至多分配一批给 MineLite。请勿分享首次运行可能生成的本机 finality 密钥。
 
 Intel Arc A770 16 GB 和 GeForce RTX 4080 已分别完成离线实机验证。其他 Arc A 系列可先测速，B570 和 B580 的 Xe2 支持为实验性，尚未真卡验证。不要沿用其他型号的功耗和散热设置。
 
@@ -22,7 +24,7 @@ NVIDIA 需要可用的驱动和 NVML，核心 80°C 停机。请保留默认显�
 
 ## 使用方法
 
-1. 将 ZIP 完整解压到新目录，保留 runtime 文件夹，双击 ArcTrail-POWM.exe。
+1. 将 ZIP 完整解压到新目录，保留 runtime 文件夹，双击 MineLite-POWM.exe。
 2. 勾选显卡，调整需要的功耗上限。先停止同卡其他计算任务。
    实挖时每张卡右侧显示算力、核心温度及可用的显存温度。预热时等待第一次算力上报。传感器异常时优先显示保护状态。
 
@@ -51,13 +53,13 @@ Intel 功耗滑块为 95–168 W，上限不超过驱动当前限制。双击功
 
 ## English
 
-Default pool · stratum-1.powmachina.com:7699 · 明文 TCP / unencrypted TCP. The pool sees your IP, public payout identifier and worker name. Developer work can use a separate endpoint. At startup and every 24 hours during online work, the miner requests signed developer settings from CloudBase and checks their signature and expiry. At most one in every 100 completed batches goes to ArcTrail. Keep the finality credentials created on first use private.
+Default pool · stratum-1.powmachina.com:7699 · 明文 TCP / unencrypted TCP. The pool sees your IP, public payout identifier and worker name. Developer work can use a separate endpoint. At startup and every 24 hours during online work, the miner requests signed developer settings from CloudBase and checks their signature and expiry. At most one in every 100 completed batches goes to MineLite. Keep the finality credentials created on first use private.
 
 The Intel Arc A770 16 GB and RTX 4080 were benchmarked separately. Other Arc A-series cards should be checked with the offline benchmark first. B570 and B580 support is experimental and has no hardware validation here.
 
 For online work use a public PowMachina mainnet address starting with powm1q.
 
-Extract all files, keep runtime beside ArcTrail-POWM.exe and open the outer EXE. Select cards and stop other jobs on them. Benchmark is free and offline. To mine, enter only your public payout information and press Enter. No extra console input is needed. Use Stop to end the session. RQT is testnet only.
+Extract all files, keep runtime beside MineLite-POWM.exe and open the outer EXE. Select cards and stop other jobs on them. Benchmark is free and offline. To mine, enter only your public payout information and press Enter. No extra console input is needed. Use Stop to end the session. RQT is testnet only.
 
 Live work allocates 1% to the developer. Network and pool charges are separate. The displayed estimate counts user work only, so there is no second deduction. Estimates are not payout statements. The main launcher masks payout identifiers in logs. Signed routing still uses public addresses. Never enter secrets.
 
@@ -76,12 +78,17 @@ RTX 4080 tested offline using PowMachina v1.0.5 CUDA. Use current drivers and NV
 命令行选项供高级用户使用，图形界面无需这些步骤。
 
 ```powershell
-.\ArcTrail-POWM.exe --benchmark=40s
-.\ArcTrail-POWM.exe --thermal-status
-.\ArcTrail-POWM.exe --fee-info
-.\ArcTrail-POWM.exe --interactive --pool=stratum+tcp://stratum-1.powmachina.com:7699 --worker=Arc
+.\MineLite-POWM.exe --benchmark=40s
+.\MineLite-POWM.exe --thermal-status
+.\MineLite-POWM.exe --fee-info
+.\MineLite-POWM.exe --interactive --pool=stratum+tcp://stratum-1.powmachina.com:7699 --worker=Arc
 ```
 
 ## Credits / 许可
 
-See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD-PARTY.txt](THIRD-PARTY.txt) in the repository. Additional runtime licenses are bundled in the download. ArcTrail is independent of Intel, NVIDIA and the upstream projects.
+See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD-PARTY.txt](THIRD-PARTY.txt). Additional runtime licenses are bundled in the download. MineLite is independent of Intel, NVIDIA and the upstream projects.
+
+
+File hashes inside the ZIP are in runtime/SHA256SUMS.txt. The GitHub repository contains documentation and licenses. Download the Windows ZIP from Releases for the compiled application.
+
+安装包内的文件清单位于 runtime/SHA256SUMS.txt。请从 Releases 下载 Windows ZIP，仓库只提供说明与许可文件。
