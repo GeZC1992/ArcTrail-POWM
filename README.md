@@ -1,10 +1,19 @@
-# MineLite-POWM v0.1.4 · Windows x64
+# MineLite-POWM · NVIDIA 功耗控制 / GPU power limits
+
+- 官网打开当前币种的中英文指南。每天首次启动时静默检查 GitHub。仅有更高正式版时弹窗，任务中延后提醒。无新版或检查失败均不弹出，可随时点“更新”手动查看。仅在确认后下载正式版并校验 GitHub 报告的 SHA-256，安装至相邻新目录并打开，不覆盖原目录。
+- 勾选 NVIDIA 卡才显示功耗上限。初始值取自驱动，拖动或输入瓦数，双击左侧标签重置。选择的值仅本次打开有效。请先停止同卡任务。启动测速或联网任务时应用，停止后恢复之前的上限。驱动拒绝调节时不会带着错误功耗开挖。强制结束主界面、驱动故障或断电后请自行核对功耗。
+- 服务端更新检查独立于离线测速。离线使用可在更新里关闭自动检查。不提供外部热点脚本。
+
+- Select an NVIDIA card to see the driver range and current limit. Adjust before starting. Double-click the label to reset. Changes apply only to selected GPUs when starting a job. A normal stop restores the prior limit. After forced termination or a driver failure, check the card manually. Stop other workloads on that GPU first.
+- Site opens the coin guide. The daily check only prompts for a newer stable release while idle. No prompt on errors or when current. Check manually via Update. Confirm to download, validate SHA-256 and launch a newer stable release in a sibling folder. The original stays intact.
+
+# MineLite-POWM v0.1.5 · Windows x64
 
 **PowMachina · Mainnet / 主网** · Intel Arc / NVIDIA GeForce
 
 Mining Made Simple · 简单挖矿
 
-[Windows ZIP](https://github.com/GeZC1992/MineLite-POWM/releases/download/minelite-v0.1.4/MineLite-POWM-v0.1.4-windows-x64.zip) · [中文教程](https://gezc1992.github.io/ArcTrail-A770/zh/powm/#setup) · [English guide](https://gezc1992.github.io/ArcTrail-A770/powm/#setup) · [SHA-256](https://github.com/GeZC1992/MineLite-POWM/blob/main/checksums/minelite-v0.1.4/SHA256SUMS.txt)
+[Windows ZIP](https://github.com/GeZC1992/MineLite-POWM/releases/download/minelite-v0.1.5/MineLite-POWM-v0.1.5-windows-x64.zip) · [中文教程](https://gezc1992.github.io/ArcTrail-A770/zh/powm/#setup) · [English guide](https://gezc1992.github.io/ArcTrail-A770/powm/#setup) · [SHA-256](https://github.com/GeZC1992/MineLite-POWM/blob/main/checksums/minelite-v0.1.5/SHA256SUMS.txt)
 
 完整解压后双击最外层的 **MineLite-POWM.exe**。点击右上角切换语言。离线测速无需钱包，联网计算收取 1% 开发者费。程序未签名，请先核对下载包的 SHA-256。
 
@@ -20,7 +29,7 @@ Intel Arc A770 16 GB 和 GeForce RTX 4080 已分别完成离线实机验证。�
 
 在小窗勾选显卡。只用 NVIDIA 时请取消勾选 Intel。RTX 4080 使用官方 PowMachina v1.0.5 的 powm-cuda.dll。硬件位置或温度无法确认时不会切换到其他显卡。
 
-NVIDIA 需要可用的驱动和 NVML，核心 80°C 停机。请保留默认显存频率，测试时不要同时运行 PRL 的显存锁频脚本。小窗不修改 NVIDIA 的功耗、频率或风扇。4080 真机验证还使用了本机外部热点保护，安装包不包含外部保护脚本。其他 NVIDIA 型号未实测。
+NVIDIA 需要可用的驱动和 NVML，核心 80°C 停机。请保留默认显存频率，测试时不要同时运行 PRL 的显存锁频脚本。NVIDIA 功耗可按卡设置，频率和风扇不变。4080 真机验证还使用了本机外部热点保护，安装包不包含外部保护脚本。其他 NVIDIA 型号未实测。
 
 ## 使用方法
 
@@ -49,7 +58,7 @@ NVIDIA 需要可用的驱动和 NVML，核心 80°C 停机。请保留默认显�
 
 温度读取异常时，监控先暂停该卡的计算。每隔 1 秒重试一次，最多重试 2 次。核心和显存都恢复有效、温度和功耗检查通过后自动继续。连续 3 次读取失败则停止该卡，需手动启动。任一有效读数达到 88°C，立即按原有过热规则处理。黑色窗口会标出异常传感器和驱动返回码。
 
-Intel 功耗滑块为 95–168 W，上限不超过驱动当前限制。双击功耗标签可恢复默认值。运行期间锁定，结束时尝试恢复原设置。Intel 核心或显存 80°C 预警。88°C 停机，满足冷却条件后最多降 10 W 重试一次。NVIDIA 由驱动管理。新版估算已做单张 A770 16 GB 短测。未做长期或多卡实机验证。
+Intel 功耗滑块为 95–168 W，上限不超过驱动当前限制。双击功耗标签可恢复默认值。运行期间锁定，结束时尝试恢复原设置。Intel 核心或显存 80°C 预警。88°C 停机，满足冷却条件后最多降 10 W 重试一次。NVIDIA 调节范围由驱动提供。新版估算已做单张 A770 16 GB 短测。未做长期或多卡实机验证。
 
 ## English
 
